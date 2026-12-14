@@ -2,6 +2,8 @@
   "name": "pdf-to-jpg-extractor",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Salman Kalista",
   "description": "Aplikasi web lokal sederhana untuk mengekstrak setiap halaman PDF menjadi file JPG.",
   "type": "module",
   "scripts": {

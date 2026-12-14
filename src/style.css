@@ -911,6 +911,11 @@ body {
   margin: 0;
 }
 
+.footer-credit {
+  margin-top: 6px !important;
+  color: var(--ink-secondary);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .controls-grid {

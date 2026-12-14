@@ -78,3 +78,8 @@ pdf-to-jpg/
 - [Vite](https://vite.dev/) — Bundler & dev server cepat
 - [PDF.js (`pdfjs-dist`)](https://mozilla.github.io/pdf.js/) — Rendering PDF ke Canvas di browser
 - [JSZip](https://stuk.github.io/jszip/) — Pengemasan banyak file JPG menjadi satu file `.zip`
+
+## Lisensi & Kredit
+
+- **Lisensi**: [MIT License](LICENSE)
+- **Design by**: Salman Kalista
