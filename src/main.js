@@ -417,7 +417,7 @@ async function handlePdfFile(file) {
     }
 
     if (state.pdfDoc) {
-      await state.pdfDoc.destroy().catch(() => {});
+      await closePdfDocument(state.pdfDoc);
     }
 
     state.buffer = buffer;

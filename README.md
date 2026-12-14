@@ -82,4 +82,4 @@ pdf-to-jpg/
 ## Lisensi & Kredit
 
 - **Lisensi**: [MIT License](LICENSE)
-- **Design by**: Salman Kalista
+- **Design by**: [Salman Kalista](https://github.com/salmankalista)
