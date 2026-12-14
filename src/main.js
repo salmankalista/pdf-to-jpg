@@ -38,6 +38,7 @@ const els = {
   workspace: document.getElementById('workspace'),
   docName: document.getElementById('doc-name'),
   docStats: document.getElementById('doc-stats'),
+  btnNewFileTop: document.getElementById('btn-new-file-top'),
   btnDownloadZip: document.getElementById('btn-download-zip'),
   btnDownloadZipLabel: document.getElementById('btn-download-zip-label'),
   dpiButtons: Array.from(document.querySelectorAll('.seg-btn[data-dpi]')),
@@ -58,6 +59,9 @@ const els = {
   progressFill: document.getElementById('progress-fill'),
   btnCancelRender: document.getElementById('btn-cancel-render'),
   pagesGrid: document.getElementById('pages-grid'),
+  finishCard: document.getElementById('finish-card'),
+  btnResetWorkspace: document.getElementById('btn-reset-workspace'),
+  btnNewFileBottom: document.getElementById('btn-new-file-bottom'),
   globalDragOverlay: document.getElementById('global-drag-overlay'),
   passwordModal: document.getElementById('password-modal'),
   passwordModalDesc: document.getElementById('password-modal-desc'),
@@ -115,6 +119,40 @@ function updateSummaryStats() {
   els.btnDownloadZip.disabled = state.isRendering || selectedReadyCount === 0;
   els.btnDownloadZipLabel.textContent =
     selectedReadyCount > 0 ? `Download ZIP (${selectedReadyCount} JPG)` : 'Download ZIP';
+}
+
+function updateFinishCard() {
+  const ready = !state.isRendering && state.pages.length > 0;
+  els.finishCard.classList.toggle('hidden', !ready);
+}
+
+async function resetToDropzone() {
+  hideAlert();
+  closeLightbox();
+  state.renderRunId += 1;
+  state.isRendering = false;
+  revokeAllPageUrls();
+  els.pagesGrid.innerHTML = '';
+
+  if (state.pdfDoc) {
+    await state.pdfDoc.destroy().catch(() => {});
+  }
+
+  state.fileName = '';
+  state.fileSize = 0;
+  state.buffer = null;
+  state.pdfDoc = null;
+  state.totalPages = 0;
+  state.prefix = 'dokumen';
+  state.selectedPages.clear();
+
+  els.rangeInput.value = '';
+  els.progressCard.classList.add('hidden');
+  els.rerenderBar.classList.add('hidden');
+  els.finishCard.classList.add('hidden');
+  els.workspace.classList.add('hidden');
+  els.btnChangePdf.classList.add('hidden');
+  els.dropzoneSection.classList.remove('hidden');
 }
 
 function updateRerenderBanner() {
@@ -268,6 +306,7 @@ async function renderAllPages() {
 
   revokeAllPageUrls();
   els.pagesGrid.innerHTML = '';
+  els.finishCard.classList.add('hidden');
   els.progressCard.classList.remove('hidden');
   els.btnCancelRender.classList.remove('hidden');
   els.progressFill.style.width = '0%';
@@ -323,6 +362,7 @@ async function renderAllPages() {
       state.isRendering = false;
       updateSummaryStats();
       updateRerenderBanner();
+      updateFinishCard();
     }
   }
 }
@@ -436,6 +476,18 @@ els.btnPickFile.addEventListener('click', (e) => {
 
 els.btnChangePdf.addEventListener('click', () => {
   els.fileInput.click();
+});
+
+els.btnNewFileTop.addEventListener('click', () => {
+  els.fileInput.click();
+});
+
+els.btnNewFileBottom.addEventListener('click', () => {
+  els.fileInput.click();
+});
+
+els.btnResetWorkspace.addEventListener('click', () => {
+  resetToDropzone();
 });
 
 els.dropzone.addEventListener('click', () => {
