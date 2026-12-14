@@ -1,5 +1,10 @@
 import './style.css';
-import { openPdfDocument, parsePageRange, renderPageToJpeg } from './pdfEngine.js';
+import {
+  closePdfDocument,
+  openPdfDocument,
+  parsePageRange,
+  renderPageToJpeg,
+} from './pdfEngine.js';
 import {
   buildPageFilename,
   downloadPagesAsZip,
@@ -135,7 +140,7 @@ async function resetToDropzone() {
   els.pagesGrid.innerHTML = '';
 
   if (state.pdfDoc) {
-    await state.pdfDoc.destroy().catch(() => {});
+    await closePdfDocument(state.pdfDoc);
   }
 
   state.fileName = '';

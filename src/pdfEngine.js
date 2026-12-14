@@ -5,6 +5,7 @@ GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const MAX_CANVAS_SIDE = 8192;
 const MAX_CANVAS_PIXELS = 32_000_000;
+const docLoadingTasks = new WeakMap();
 
 function getPdfAssetUrl(folder) {
   return new URL(`pdfjs/${folder}/`, window.location.href).href;
@@ -28,7 +29,9 @@ export async function openPdfDocument(buffer, password) {
   });
 
   try {
-    return await loadingTask.promise;
+    const pdfDoc = await loadingTask.promise;
+    docLoadingTasks.set(pdfDoc, loadingTask);
+    return pdfDoc;
   } catch (error) {
     if (error && error.name === 'PasswordException') {
       const err = new Error(
@@ -43,6 +46,33 @@ export async function openPdfDocument(buffer, password) {
       throw err;
     }
     throw error;
+  }
+}
+
+/**
+ * Release PDF.js resources associated with an opened PDFDocumentProxy.
+ * @param {import('pdfjs-dist').PDFDocumentProxy | null} pdfDoc
+ */
+export async function closePdfDocument(pdfDoc) {
+  if (!pdfDoc) return;
+  try {
+    await pdfDoc.cleanup?.();
+  } catch {
+    // Ignore cleanup errors on already-closed documents
+  }
+  const task = docLoadingTasks.get(pdfDoc);
+  if (task && typeof task.destroy === 'function') {
+    try {
+      await task.destroy();
+    } catch {
+      // Ignore destroy errors
+    }
+  } else if (typeof pdfDoc.destroy === 'function') {
+    try {
+      await pdfDoc.destroy();
+    } catch {
+      // Ignore destroy errors
+    }
   }
 }
 
