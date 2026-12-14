@@ -112,6 +112,23 @@
         ]
       }
     </script>
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          var s = localStorage.getItem('pdf2jpg_lang');
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          var idTz = /^(Asia\/(Jakarta|Pontianak|Makassar|Jayapura|Ujung_Pandang))$/.test(tz);
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          var idLang = langs.some(function (l) { return String(l).toLowerCase().indexOf('id') === 0; });
+          var lang = (q === 'id' || q === 'en') ? q : (s === 'id' || s === 'en') ? s : (idTz || idLang ? 'id' : 'en');
+          document.documentElement.lang = lang;
+          if (lang === 'en') {
+            document.title = 'Free PDF to JPG Converter — Extract PDF Pages to JPG Images Online';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app" class="app-shell">
@@ -128,14 +145,18 @@
             </div>
             <div>
               <span class="brand-title">PDF → JPG</span>
-              <p class="brand-subtitle">Ekstrak setiap halaman PDF jadi file JPG terpisah</p>
+              <p id="brand-subtitle" class="brand-subtitle">Ekstrak setiap halaman PDF jadi file JPG terpisah</p>
             </div>
           </a>
 
           <div class="topbar-actions">
-            <span class="privacy-pill" title="Semua file diproses di browser Anda, tidak diunggah ke server mana pun.">
+            <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+              <button type="button" class="lang-btn" data-lang="id">ID</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <span id="privacy-pill" class="privacy-pill" title="Semua file diproses di browser Anda, tidak diunggah ke server mana pun.">
               <span class="privacy-dot" aria-hidden="true"></span>
-              100% Lokal di Browser
+              <span id="privacy-pill-text">100% Lokal di Browser</span>
             </span>
             <button id="btn-change-pdf" class="btn btn-secondary hidden" type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -143,7 +164,7 @@
                 <polyline points="17 8 12 3 7 8" />
                 <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
-              Ganti PDF
+              <span id="btn-change-pdf-label">Ganti PDF</span>
             </button>
           </div>
         </div>
@@ -181,8 +202,8 @@
                 <path d="m9 15 3-3 3 3" />
               </svg>
             </div>
-            <h1 class="dropzone-title">Ubah PDF ke JPG — Ekstrak Per Halaman</h1>
-            <p class="dropzone-desc">
+            <h1 id="hero-title" class="dropzone-title">Ubah PDF ke JPG — Ekstrak Per Halaman</h1>
+            <p id="hero-desc" class="dropzone-desc">
               <strong>Convert PDF to JPG</strong> gratis langsung di browser. Tarik &amp; letakkan file PDF di sini untuk mengekstrak setiap halaman menjadi satu file gambar <strong>.jpg</strong> satuan atau paket ZIP.
             </p>
             <div class="dropzone-cta">
@@ -190,7 +211,7 @@
                 Pilih File PDF
               </button>
             </div>
-            <div class="feature-chips">
+            <div id="feature-chips" class="feature-chips">
               <span class="chip">Tanpa Upload ke Server</span>
               <span class="chip">Resolusi 72–300 DPI</span>
               <span class="chip">Preview &amp; Pilih Halaman</span>
@@ -219,7 +240,7 @@
                   <line x1="12" y1="18" x2="12" y2="12" />
                   <line x1="9" y1="15" x2="15" y2="15" />
                 </svg>
-                Buka File Baru
+                <span id="btn-new-file-top-label">Buka File Baru</span>
               </button>
               <button id="btn-download-zip" class="btn btn-primary" type="button" disabled>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -237,8 +258,8 @@
             <div class="controls-grid">
               <!-- DPI Selector -->
               <div class="control-group">
-                <label class="control-label">Resolusi (DPI)</label>
-                <div class="segmented" role="group" aria-label="Pilih resolusi DPI">
+                <label id="dpi-label" class="control-label">Resolusi (DPI)</label>
+                <div id="dpi-group" class="segmented" role="group" aria-label="Pilih resolusi DPI">
                   <button type="button" class="seg-btn" data-dpi="72" title="Ringan (72 DPI)">72</button>
                   <button type="button" class="seg-btn active" data-dpi="150" title="Standar Seimbang (150 DPI)">150</button>
                   <button type="button" class="seg-btn" data-dpi="200" title="Tajam (200 DPI)">200</button>
@@ -249,7 +270,7 @@
               <!-- Quality Slider -->
               <div class="control-group">
                 <div class="control-label-row">
-                  <label for="quality-range" class="control-label">Kualitas JPG</label>
+                  <label id="quality-label" for="quality-range" class="control-label">Kualitas JPG</label>
                   <span id="quality-value" class="mono value-badge">92%</span>
                 </div>
                 <input id="quality-range" type="range" min="50" max="100" step="2" value="92" class="range-input" />
@@ -257,14 +278,14 @@
 
               <!-- Filename Prefix -->
               <div class="control-group">
-                <label for="prefix-input" class="control-label">Awalan Nama File</label>
+                <label id="prefix-label" for="prefix-input" class="control-label">Awalan Nama File</label>
                 <input id="prefix-input" type="text" class="text-input" placeholder="dokumen" />
                 <p id="filename-preview" class="control-hint mono">dokumen_halaman-01.jpg</p>
               </div>
 
               <!-- Page Range Filter -->
               <div class="control-group">
-                <label for="range-input" class="control-label">Pilih Halaman</label>
+                <label id="range-label" for="range-input" class="control-label">Pilih Halaman</label>
                 <div class="range-input-row">
                   <input id="range-input" type="text" class="text-input" placeholder="Semua (misal: 1-3, 5)" />
                   <button id="btn-apply-range" class="btn btn-secondary btn-sm" type="button">Terapkan</button>
@@ -280,7 +301,7 @@
 
             <!-- Re-render Banner when DPI/Quality changed -->
             <div id="rerender-bar" class="rerender-bar hidden">
-              <span>Pengaturan DPI atau kualitas JPG diubah.</span>
+              <span id="rerender-notice">Pengaturan DPI atau kualitas JPG diubah.</span>
               <button id="btn-rerender" class="btn btn-accent btn-sm" type="button">
                 Proses Ulang JPG
               </button>
@@ -307,8 +328,8 @@
           <!-- Next File / Finish Bar -->
           <div id="finish-card" class="finish-card card hidden">
             <div class="finish-info">
-              <h3 class="finish-title">Selesai dengan file ini?</h3>
-              <p class="finish-desc">Anda bisa langsung membuka file PDF berikutnya atau kembali ke halaman awal untuk drag &amp; drop.</p>
+              <h3 id="finish-title" class="finish-title">Selesai dengan file ini?</h3>
+              <p id="finish-desc" class="finish-desc">Anda bisa langsung membuka file PDF berikutnya atau kembali ke halaman awal untuk drag &amp; drop.</p>
             </div>
             <div class="finish-actions">
               <button id="btn-reset-workspace" class="btn btn-secondary" type="button">Kembali ke Awal</button>
@@ -321,7 +342,7 @@
         <section id="seo-section" class="seo-section" aria-labelledby="seo-how-title">
           <div class="seo-block">
             <h2 id="seo-how-title" class="seo-heading">Cara Mengubah PDF ke JPG Online</h2>
-            <ol class="steps-grid">
+            <ol id="seo-steps-grid" class="steps-grid">
               <li class="seo-card card">
                 <span class="step-num mono">01</span>
                 <h3>Pilih atau Tarik File PDF</h3>
@@ -341,8 +362,8 @@
           </div>
 
           <div class="seo-block">
-            <h2 class="seo-heading">Keunggulan Konverter PDF to JPG Ini</h2>
-            <div class="benefits-grid">
+            <h2 id="seo-benefits-title" class="seo-heading">Keunggulan Konverter PDF to JPG Ini</h2>
+            <div id="seo-benefits-grid" class="benefits-grid">
               <article class="seo-card card">
                 <h3>100% Lokal &amp; Menjaga Privasi</h3>
                 <p>Berbeda dari konverter PDF ke gambar biasa, file Anda tidak diunggah ke server. Cocok untuk dokumen sensitif seperti KTP, kontrak, slip gaji, dan tugas kuliah.</p>
@@ -363,8 +384,8 @@
           </div>
 
           <div class="seo-block">
-            <h2 class="seo-heading">Pertanyaan Umum (FAQ) PDF to JPG</h2>
-            <div class="faq-list">
+            <h2 id="seo-faq-title" class="seo-heading">Pertanyaan Umum (FAQ) PDF to JPG</h2>
+            <div id="seo-faq-list" class="faq-list">
               <details class="faq-item card">
                 <summary>Bagaimana cara mengubah PDF ke JPG per halaman?</summary>
                 <p>Pilih atau tarik file PDF ke area upload, tunggu beberapa detik hingga setiap halaman diekstrak menjadi gambar JPG, lalu unduh halaman satu per satu atau klik <strong>Download ZIP</strong> untuk mengunduh semua halaman sekaligus.</p>
@@ -391,7 +412,7 @@
       </main>
 
       <footer class="app-footer">
-        <p>Semua proses konversi berjalan lokal di browser menggunakan PDF.js &amp; JSZip — tanpa server penyimpanan.</p>
+        <p id="footer-note">Semua proses konversi berjalan lokal di browser menggunakan PDF.js &amp; JSZip — tanpa server penyimpanan.</p>
         <p class="footer-credit">Design by <a href="https://github.com/salmankalista" target="_blank" rel="noopener noreferrer" class="footer-link">Salman Kalista</a></p>
       </footer>
     </div>
@@ -399,7 +420,7 @@
     <!-- Global Drag Overlay -->
     <div id="global-drag-overlay" class="global-drag-overlay hidden" aria-hidden="true">
       <div class="global-drag-box">
-        <p class="global-drag-title">Lepaskan file PDF untuk membuka dokumen baru</p>
+        <p id="global-drag-title" class="global-drag-title">Lepaskan file PDF untuk membuka dokumen baru</p>
       </div>
     </div>
 
@@ -416,7 +437,7 @@
           <p id="password-error" class="error-text hidden"></p>
           <div class="modal-actions">
             <button id="btn-cancel-pw" class="btn btn-secondary" type="button">Batal</button>
-            <button type="submit" class="btn btn-primary">Buka PDF</button>
+            <button id="btn-submit-pw" type="submit" class="btn btn-primary">Buka PDF</button>
           </div>
         </form>
       </div>

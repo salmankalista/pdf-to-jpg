@@ -167,7 +167,7 @@ export async function renderPageToJpeg(pdfDoc, pageNumber, { dpi, quality }) {
  * Parse a human-friendly page range like "1-3, 5, 8-10" into a Set of 1-based page numbers.
  * @param {string} rawInput
  * @param {number} totalPages
- * @returns {{ pages: Set<number>, isValid: boolean, errorMessage?: string }}
+ * @returns {{ pages: Set<number>, isValid: boolean, errorCode?: string, errorParams?: object }}
  */
 export function parsePageRange(rawInput, totalPages) {
   const trimmed = rawInput.trim();
@@ -183,7 +183,7 @@ export function parsePageRange(rawInput, totalPages) {
   const tokens = trimmed.split(',').map((t) => t.trim()).filter(Boolean);
 
   if (tokens.length === 0) {
-    return { pages, isValid: false, errorMessage: 'Rentang halaman kosong.' };
+    return { pages, isValid: false, errorCode: 'EMPTY' };
   }
 
   for (const token of tokens) {
@@ -193,7 +193,8 @@ export function parsePageRange(rawInput, totalPages) {
         return {
           pages,
           isValid: false,
-          errorMessage: `Halaman ${num} di luar batas (1–${totalPages}).`,
+          errorCode: 'OUT_OF_BOUNDS',
+          errorParams: { num, totalPages },
         };
       }
       pages.add(num);
@@ -205,7 +206,8 @@ export function parsePageRange(rawInput, totalPages) {
       return {
         pages,
         isValid: false,
-        errorMessage: `Format tidak dikenali: "${token}". Contoh: 1-3, 5`,
+        errorCode: 'INVALID_TOKEN',
+        errorParams: { token },
       };
     }
 
@@ -215,7 +217,8 @@ export function parsePageRange(rawInput, totalPages) {
       return {
         pages,
         isValid: false,
-        errorMessage: `Rentang "${token}" di luar batas (1–${totalPages}).`,
+        errorCode: 'RANGE_OUT_OF_BOUNDS',
+        errorParams: { token, totalPages },
       };
     }
 

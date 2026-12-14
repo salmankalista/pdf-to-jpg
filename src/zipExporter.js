@@ -17,12 +17,13 @@ export function sanitizePrefix(rawName) {
  * @param {string} prefix
  * @param {number} pageNumber
  * @param {number} totalPages
+ * @param {string} [pageWord]
  */
-export function buildPageFilename(prefix, pageNumber, totalPages) {
+export function buildPageFilename(prefix, pageNumber, totalPages, pageWord = 'halaman') {
   const safePrefix = sanitizePrefix(prefix);
   const padLen = Math.max(2, String(totalPages).length);
   const padded = String(pageNumber).padStart(padLen, '0');
-  return `${safePrefix}_halaman-${padded}.jpg`;
+  return `${safePrefix}_${pageWord}-${padded}.jpg`;
 }
 
 /**
@@ -60,14 +61,15 @@ export function triggerBlobDownload(blob, filename) {
  * @param {string} prefix
  * @param {number} totalPages
  * @param {(percent: number) => void} [onProgress]
+ * @param {string} [pageWord]
  */
-export async function downloadPagesAsZip(pages, prefix, totalPages, onProgress) {
+export async function downloadPagesAsZip(pages, prefix, totalPages, onProgress, pageWord = 'halaman') {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const safePrefix = sanitizePrefix(prefix);
 
   for (const item of pages) {
-    const filename = buildPageFilename(safePrefix, item.pageNumber, totalPages);
+    const filename = buildPageFilename(safePrefix, item.pageNumber, totalPages, pageWord);
     // JPEG is already compressed; STORE is much faster and avoids pointless CPU work.
     zip.file(filename, item.blob, { compression: 'STORE' });
   }

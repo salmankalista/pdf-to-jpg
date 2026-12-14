@@ -19,6 +19,7 @@ Tidak memerlukan backend, database, atau server storage—semua proses konversi 
 - **Download Satuan atau Sekaligus (ZIP)**:
   - Unduh tiap halaman sebagai `<awalan>_halaman-01.jpg`, atau unduh seluruh halaman terpilih dalam satu arsip `<awalan>_jpg.zip`.
 - **Dukungan PDF Terproteksi Kata Sandi**: Meminta password secara aman di browser jika PDF dikunci.
+- **Dwibahasa Otomatis (ID / EN)**: Otomatis menampilkan Bahasa Indonesia untuk pengunjung dari Indonesia (berdasarkan zona waktu & bahasa browser) dan Bahasa Inggris untuk pengunjung luar negeri, lengkap dengan tombol ganti bahasa `ID | EN`.
 - **Siap Hosting Statis**: Aset PDF.js (`worker`, `cmaps`, `standard_fonts`, `wasm`, `iccs`) ikut dibundel ke folder `dist/` dengan path relatif (`base: './'`).
 
 ## Prasyarat
@@ -67,6 +68,7 @@ pdf-to-jpg/
 ├── vite.config.js      # Konfigurasi Vite + bundling aset PDF.js self-hosted
 ├── README.md
 └── src/
+    ├── i18n.js         # Deteksi otomatis ID/EN & kamus dwibahasa lengkap
     ├── main.js         # Manajemen state UI, event handler, progress, & modal
     ├── pdfEngine.js    # Pembaca PDF (PDF.js), render canvas ke JPG, & parser rentang halaman
     ├── zipExporter.js  # Penamaan file aman, download satuan, & pengemasan ZIP (JSZip)
