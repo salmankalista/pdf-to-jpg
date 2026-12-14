@@ -1,5 +1,3 @@
-import JSZip from 'jszip';
-
 /**
  * Sanitize a user-provided filename or PDF base name for safe cross-OS downloads.
  * @param {string} rawName
@@ -64,6 +62,7 @@ export function triggerBlobDownload(blob, filename) {
  * @param {(percent: number) => void} [onProgress]
  */
 export async function downloadPagesAsZip(pages, prefix, totalPages, onProgress) {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const safePrefix = sanitizePrefix(prefix);
 

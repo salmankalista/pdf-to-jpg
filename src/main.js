@@ -1,17 +1,19 @@
 import './style.css';
 import {
-  closePdfDocument,
-  openPdfDocument,
-  parsePageRange,
-  renderPageToJpeg,
-} from './pdfEngine.js';
-import {
   buildPageFilename,
   downloadPagesAsZip,
   formatBytes,
   sanitizePrefix,
   triggerBlobDownload,
 } from './zipExporter.js';
+
+let pdfEnginePromise;
+function getPdfEngine() {
+  if (!pdfEnginePromise) {
+    pdfEnginePromise = import('./pdfEngine.js');
+  }
+  return pdfEnginePromise;
+}
 
 const state = {
   fileName: '',
@@ -140,6 +142,7 @@ async function resetToDropzone() {
   els.pagesGrid.innerHTML = '';
 
   if (state.pdfDoc) {
+    const { closePdfDocument } = await getPdfEngine();
     await closePdfDocument(state.pdfDoc);
   }
 
@@ -320,6 +323,7 @@ async function renderAllPages() {
   updateSummaryStats();
 
   try {
+    const { renderPageToJpeg } = await getPdfEngine();
     for (let pageNum = 1; pageNum <= state.totalPages; pageNum += 1) {
       if (runId !== state.renderRunId) {
         return;
@@ -393,6 +397,7 @@ async function handlePdfFile(file) {
   state.isRendering = false;
 
   try {
+    const { closePdfDocument, openPdfDocument } = await getPdfEngine();
     const buffer = await file.arrayBuffer();
     let pdfDoc = null;
     let password = '';
@@ -602,9 +607,10 @@ els.btnCancelRender.addEventListener('click', () => {
   updateRerenderBanner();
 });
 
-els.btnApplyRange.addEventListener('click', () => {
+els.btnApplyRange.addEventListener('click', async () => {
   if (!state.totalPages) return;
   hideAlert();
+  const { parsePageRange } = await getPdfEngine();
   const parsed = parsePageRange(els.rangeInput.value, state.totalPages);
   if (!parsed.isValid) {
     showAlert(parsed.errorMessage);

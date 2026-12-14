@@ -91,6 +91,11 @@ body {
   gap: 12px;
 }
 
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
 .brand-mark {
   width: 40px;
   height: 40px;
@@ -104,6 +109,7 @@ body {
 }
 
 .brand-title {
+  display: block;
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
@@ -286,7 +292,7 @@ body {
 
 /* Dropzone */
 .dropzone-section {
-  min-height: calc(100vh - 220px);
+  padding: 24px 0 36px;
   display: grid;
   place-items: center;
 }
@@ -962,10 +968,134 @@ body {
   text-decoration: underline;
 }
 
+/* On-page SEO Guide & FAQ */
+.seo-section {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.seo-heading {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.steps-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.seo-card {
+  padding: 18px 20px;
+}
+
+.seo-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.seo-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.seo-card code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.step-num {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  padding: 14px 18px;
+}
+
+.faq-item summary {
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+  color: var(--primary);
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.faq-item code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .controls-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -974,6 +1104,9 @@ body {
     display: none;
   }
   .controls-grid {
+    grid-template-columns: 1fr;
+  }
+  .benefits-grid {
     grid-template-columns: 1fr;
   }
   .doc-name {
