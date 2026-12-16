@@ -47,6 +47,12 @@ const els = {
   langButtons: Array.from(document.querySelectorAll('.lang-btn[data-lang]')),
   privacyPill: document.getElementById('privacy-pill'),
   privacyPillText: document.getElementById('privacy-pill-text'),
+  supportMenu: document.getElementById('support-menu'),
+  btnSupport: document.getElementById('btn-support'),
+  supportBtnLabel: document.getElementById('support-btn-label'),
+  supportDropdown: document.getElementById('support-dropdown'),
+  supportSaweriaSub: document.getElementById('support-saweria-sub'),
+  supportKofiSub: document.getElementById('support-kofi-sub'),
   fileInput: document.getElementById('file-input'),
   btnChangePdf: document.getElementById('btn-change-pdf'),
   btnChangePdfLabel: document.getElementById('btn-change-pdf-label'),
@@ -173,6 +179,9 @@ function applyLanguage(lang) {
   els.brandSubtitle.textContent = dict.brandSubtitle;
   els.privacyPill.title = dict.privacyTitle;
   els.privacyPillText.textContent = dict.privacyPill;
+  els.supportBtnLabel.textContent = dict.supportBtn;
+  els.supportSaweriaSub.textContent = dict.supportSaweriaSub;
+  els.supportKofiSub.textContent = dict.supportKofiSub;
   els.btnChangePdfLabel.textContent = dict.changePdf;
   els.btnCloseAlert.setAttribute('aria-label', dict.closeAlertAria);
 
@@ -698,6 +707,31 @@ for (const btn of els.langButtons) {
     applyLanguage(nextLang);
   });
 }
+
+// Support / Belikan Kopi / Teh dropdown
+function closeSupportDropdown() {
+  els.supportDropdown.classList.add('hidden');
+  els.btnSupport.setAttribute('aria-expanded', 'false');
+}
+
+els.btnSupport.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const willOpen = els.supportDropdown.classList.contains('hidden');
+  els.supportDropdown.classList.toggle('hidden', !willOpen);
+  els.btnSupport.setAttribute('aria-expanded', String(willOpen));
+});
+
+document.addEventListener('click', (e) => {
+  if (!els.supportMenu.contains(e.target)) {
+    closeSupportDropdown();
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !els.supportDropdown.classList.contains('hidden')) {
+    closeSupportDropdown();
+  }
+});
 
 // Event Listeners
 els.btnPickFile.addEventListener('click', (e) => {

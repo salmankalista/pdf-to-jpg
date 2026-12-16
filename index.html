@@ -158,6 +158,48 @@
               <span class="privacy-dot" aria-hidden="true"></span>
               <span id="privacy-pill-text">100% Lokal di Browser</span>
             </span>
+            <div id="support-menu" class="support-menu">
+              <button
+                id="btn-support"
+                class="support-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="support-dropdown"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" y1="2" x2="6" y2="4" />
+                  <line x1="10" y1="2" x2="10" y2="4" />
+                  <line x1="14" y1="2" x2="14" y2="4" />
+                </svg>
+                <span id="support-btn-label">Belikan Kopi / Teh</span>
+              </button>
+              <div id="support-dropdown" class="support-dropdown hidden" role="menu">
+                <a
+                  id="support-link-saweria"
+                  href="https://saweria.co/abggtg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="support-item"
+                  role="menuitem"
+                >
+                  <span class="support-item-title">Saweria</span>
+                  <span id="support-saweria-sub" class="support-item-sub">QRIS, GoPay, OVO, Dana</span>
+                </a>
+                <a
+                  id="support-link-kofi"
+                  href="https://ko-fi.com/abgtg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="support-item"
+                  role="menuitem"
+                >
+                  <span class="support-item-title">Ko-fi</span>
+                  <span id="support-kofi-sub" class="support-item-sub">Kartu / PayPal (Global)</span>
+                </a>
+              </div>
+            </div>
             <button id="btn-change-pdf" class="btn btn-secondary hidden" type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
